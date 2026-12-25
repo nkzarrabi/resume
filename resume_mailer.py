@@ -106,7 +106,7 @@ class ResumeParser:
         if exp_section:
             section_text = exp_section.group(1)
             # Extract job titles and companies
-            jobs = re.findall(r'\*\*([^\*]+)\*\*\s*\n\s*\*([^\*]+)\*\s*\|\s*([^\n]+)', section_text)
+            jobs = re.findall(r'\*\*([^\*\n]+)\*\*[ \t]*\n[ \t]*\*([^\*\n]+)\*(?:[ \t]*\|[ \t]*([^\n]+))?', section_text)
             for title, company, dates in jobs:
                 experience.append({
                     'title': title.strip(),
