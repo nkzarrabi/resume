@@ -18,6 +18,17 @@ def test_resume_parser():
     assert len(parser.data['skills']['languages']) > 0, "No programming languages found"
     assert len(parser.data['experience']) > 0, "No experience found"
     assert len(parser.data['education']) > 0, "No education found"
+    assert all(not job['dates'] for job in parser.data['experience']), "Unexpected employment dates"
+
+    jobs = parser._extract_experience(
+        "## Experience\n\n**Current Role**\n*Current Company*\n"
+        "- Description\n\n**Past Role**\n*Past Company* | 2020 – 2021\n"
+        "- Description\n\n## Education\n"
+    )
+    assert jobs == [
+        {'title': 'Current Role', 'company': 'Current Company', 'dates': ''},
+        {'title': 'Past Role', 'company': 'Past Company', 'dates': '2020 – 2021'},
+    ], f"Unexpected experience parsing: {jobs}"
     
     print("✓ Resume Parser tests passed")
     print(f"  - Name: {parser.data['name']}")
